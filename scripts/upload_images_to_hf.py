@@ -78,6 +78,12 @@ def main() -> int:
 
     items: list[tuple[Path, str]] = [(p, f"train2014-001/train2014/{p.name}") for p in images]
     if not args.skip_annotations:
+        gz_target = dataset_dir / "refcoco" / "instances.json.gz"
+        raw_instances = gz_target.with_suffix("")
+        if not gz_target.is_file() and raw_instances.is_file():
+            print(f"Compressing {raw_instances.name} -> {gz_target.name} for upload")
+            with open(raw_instances, "rb") as src, gzip.open(gz_target, "wb", compresslevel=6) as dst:
+                shutil.copyfileobj(src, dst)
         for rel in ANNOTATIONS:
             local = dataset_dir / rel
             if not local.is_file():
