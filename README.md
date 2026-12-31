@@ -18,6 +18,27 @@ them back into the local layout below.
 | `refcoco/refs(google).p` | 50,000 RefCOCO Google refs | 31.8 MB |
 | `scripts/upload_images_to_hf.py` | One-time upload of the local image folder to Hugging Face | — |
 | `scripts/download_images.py` | Download images + annotations and rebuild the original folder layout | — |
+| `scripts/RefCOCO_*.py` | Candidate-selection, hybrid-model, fine-tuning, YOLO26n and ensemble training/evaluation scripts | — |
+| `scripts/yolo26n.pt` | YOLO26n COCO-pretrained weights used by `RefCOCO_Run_YOLO26n.py` | 5.5 MB |
+| `Dataset/CandidateSelection_best_*.pth` | Trained candidate-selection checkpoints (ResNet-18, EfficientNet-B0, MobileNetV4, YOLO26n variants) | — |
+| `Dataset/FT_best_*.pth` | Fine-tuned backbone checkpoints | — |
+| `Dataset/*.csv`, `Dataset/*.npz` | Training histories, metrics, validation predictions and ensemble results | — |
+| `Dataset/feature_cache/` | Cached candidate/text features (small/quick caches included; oversized caches are regenerated) | — |
+
+### Notes on the training data in `Dataset/`
+
+- `Dataset/instances.json` (120 MB) is not committed because it exceeds GitHub's
+  100 MB file limit; it is byte-identical to the gzipped
+  `refcoco/instances.json.gz`. Decompress it with:
+  `python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('refcoco/instances.json.gz','rb'), open('Dataset/instances.json','wb'))"`
+- Eight large `Dataset/feature_cache/*.pt` files (114 MB–1.9 GB each) are also
+  omitted for the same reason. They are regenerated automatically on the first
+  run of the corresponding training script; the smaller cache files are included.
+- `Dataset/refcoco_records.json` is identical to `refcoco_records.json` in the
+  repo root.
+- The scripts default to a local Windows dataset path; set `EIVG_DATASET_DIR` to
+  the `Dataset` folder and `EIVG_IMAGE_DIR` to the COCO `train2014` image folder,
+  e.g. `set EIVG_DATASET_DIR=%CD%\Dataset`.
 
 RefCOCO official splits in `refcoco_records.json`: `train` 120,624,
 `val` 10,834, `testA` 5,657, `testB` 5,095, covering 19,994 unique images.

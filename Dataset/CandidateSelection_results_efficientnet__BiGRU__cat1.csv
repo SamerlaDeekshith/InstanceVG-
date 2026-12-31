@@ -1,0 +1,4 @@
+Split,Samples,Accuracy (%),Micro precision (%),Micro recall (%),Micro F1 (%),Macro precision (%),Macro recall (%),Macro F1 (%),Best epoch,Training samples,Use category,Trainable parameters,Total parameters,Training time (min)
+val,10834,80.28,80.28,80.28,80.28,76.68,75.89,76.19,26,111052,True,4506017,8513565,33.26
+testA,5657,77.96,77.96,77.96,77.96,67.41,67.83,66.84,26,111052,True,4506017,8513565,33.3
+testB,5095,81.79,81.79,81.79,81.79,80.96,80.33,80.53,26,111052,True,4506017,8513565,33.32

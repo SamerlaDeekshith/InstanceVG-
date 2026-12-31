@@ -7,3 +7,16 @@ refcoco/instances.json
 __pycache__/
 *.py[cod]
 .venv/
+
+# Oversized files from the Drive dataset that exceed GitHub's 100 MB file limit.
+# instances.json is identical to refcoco/instances.json.gz; the feature caches
+# are regenerated automatically on the first run of the training scripts.
+Dataset/instances.json
+Dataset/feature_cache/cand_feats_bf16_efficientnet_b0_160.pt
+Dataset/feature_cache/cand_feats_bf16_mobilenetv4_conv_small_e2400_r224_in1k_160.pt
+Dataset/feature_cache/cand_feats_bf16_mobilenetv4_conv_small_e2400_r224_in1k_160_quick.pt
+Dataset/feature_cache/cand_feats_bf16_resnet18_160.pt
+Dataset/feature_cache/cand_feats_bf16_yolo26n_160.pt
+Dataset/feature_cache/cand_feats_mobilenetv4_conv_small_e2400_r224_in1k_160_quick.pt
+Dataset/feature_cache/text_feats_bf16_distilbert_base_uncased_16.pt
+Dataset/feature_cache/text_feats_bf16_google_mobilebert_uncased_16.pt

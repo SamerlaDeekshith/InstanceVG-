@@ -1,0 +1,2 @@
+Model,Best epoch,val acc (%),testA acc (%),testB acc (%),test A+B pooled (%),val macro P (%),val macro R (%),val macro F1 (%),Training time (min),Quick test
+EfficientNet-B0 + DistilBERT (fine-tuned),5,82.36,81.6,82.51,82.03,78.94,77.7,77.78,47.3,False
