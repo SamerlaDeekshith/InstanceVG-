@@ -20,7 +20,7 @@ from pathlib import Path
 
 from huggingface_hub import CommitOperationAdd, HfApi
 
-DEFAULT_HF_REPO = "SamerlaDeekshith/InstanceVG-COCO"
+DEFAULT_HF_REPO = "deekshith09/InstanceVG-COCO"
 ANNOTATIONS = [
     "refcoco_records.json",
     "refcoco/instances.json.gz",

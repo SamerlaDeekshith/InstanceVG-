@@ -2,7 +2,7 @@
 
 Annotations and referring-expression records for the InstanceVG project. The
 82,783 COCO train2014 images (~13.7 GB) are hosted on Hugging Face at
-[`SamerlaDeekshith/InstanceVG-COCO`](https://huggingface.co/datasets/SamerlaDeekshith/InstanceVG-COCO)
+[`deekshith09/InstanceVG-COCO`](https://huggingface.co/datasets/deekshith09/InstanceVG-COCO)
 because GitHub limits repositories to 5 GB and files to 100 MB.
 
 ## Contents of this repository
