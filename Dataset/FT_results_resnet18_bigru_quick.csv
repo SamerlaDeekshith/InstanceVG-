@@ -1,0 +1,2 @@
+Model,Best epoch,val acc (%),testA acc (%),testB acc (%),test A+B pooled (%),val macro P (%),val macro R (%),val macro F1 (%),Training time (min),Quick test
+ResNet-18 + BiGRU (fine-tuned),0,79.17,81.17,83.17,82.17,74.56,74.77,74.6,0.6,True

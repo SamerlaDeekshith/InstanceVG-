@@ -1,0 +1,501 @@
+image_file,expression,true_annotation_id,predicted_annotation_id,correct
+coco_train2014_000000304603.jpg,little boy on left holding wii remote,528168,528168,1
+coco_train2014_000000204680.jpg,left orange,1902595,1902509,0
+coco_train2014_000000123831.jpg,second from top,1184883,1844077,0
+coco_train2014_000000238713.jpg,giraffe on far right,600788,600788,1
+coco_train2014_000000537097.jpg,guy in black nad white shorts,1248057,1248057,1
+coco_train2014_000000152479.jpg,no tie middle,468981,487556,0
+coco_train2014_000000295294.jpg,apple upper right corner,1906293,1555753,0
+coco_train2014_000000006747.jpg,girl at right,1709024,1709024,1
+coco_train2014_000000577583.jpg,sleeping guy in back,512572,506210,0
+coco_train2014_000000551710.jpg,girl on left,1328613,1328613,1
+coco_train2014_000000143258.jpg,left oj,1495865,1882154,0
+coco_train2014_000000035844.jpg,car gray right,1355960,1355960,1
+coco_train2014_000000494032.jpg,woman hitting tennis ball,451205,451205,1
+coco_train2014_000000078836.jpg,man red tie,1322253,1299839,0
+coco_train2014_000000190617.jpg,bottom bird,37640,37640,1
+coco_train2014_000000224168.jpg,chair against table on left,1935400,1935400,1
+coco_train2014_000000295294.jpg,top right corner,1906293,1555753,0
+coco_train2014_000000328969.jpg,doughnut on left second from front,1573135,1081886,0
+coco_train2014_000000238713.jpg,rightmost giraffe,600788,600788,1
+coco_train2014_000000426478.jpg,the yellow stuff under the hotdog without a bun,1921342,1068790,0
+coco_train2014_000000025353.jpg,man on right,469674,469674,1
+coco_train2014_000000091604.jpg,catcher,2032905,468546,0
+coco_train2014_000000041988.jpg,bottom stove,1979772,1979772,1
+coco_train2014_000000422064.jpg,second from left,485220,494979,0
+coco_train2014_000000548215.jpg,person on left with nugget,501964,501964,1
+coco_train2014_000000248666.jpg,right elephant,581158,581158,1
+coco_train2014_000000371486.jpg,bowl bottom left,1039017,1039017,1
+coco_train2014_000000207083.jpg,guy sitting,455739,455739,1
+coco_train2014_000000418717.jpg,girl,2229035,435496,0
+coco_train2014_000000445030.jpg,guy brow shirt bending back,470000,470000,1
+coco_train2014_000000248052.jpg,lady standing,1260835,1248473,0
+coco_train2014_000000399432.jpg,leftside plant,25612,184563,0
+coco_train2014_000000162200.jpg,top left donut not long one,2189411,2189407,0
+coco_train2014_000000504878.jpg,fridge just to the left of the man,1983816,1647804,0
+coco_train2014_000000050994.jpg,2 from left,1412352,1412352,1
+coco_train2014_000000197662.jpg,man on far left,1328697,1313257,0
+coco_train2014_000000045672.jpg,man,209780,209780,1
+coco_train2014_000000358706.jpg,guy driving motorcycle,1302846,1302846,1
+coco_train2014_000000244171.jpg,tall person to the right without umbrella,1210711,1210711,1
+coco_train2014_000000389292.jpg,striped shirt,1736144,203974,0
+coco_train2014_000000369019.jpg,batter,433546,433546,1
+coco_train2014_000000580957.jpg,white pot upper right corner,1537681,710706,0
+coco_train2014_000000457190.jpg,center kid,476427,476427,1
+coco_train2014_000000464166.jpg,girl with braids on the right,423150,423150,1
+coco_train2014_000000028824.jpg,right area,214366,214366,1
+coco_train2014_000000351654.jpg,bottom left mixin bowl,718300,718300,1
+coco_train2014_000000199888.jpg,left elephant,581304,581304,1
+coco_train2014_000000549366.jpg,zbra front,590946,590946,1
+coco_train2014_000000312608.jpg,the potted plant behind the clock on the left,26291,26291,1
+coco_train2014_000000253049.jpg,donut in right section top row far right,1573439,1082933,0
+coco_train2014_000000562063.jpg,lady on right,454257,1269751,0
+coco_train2014_000000027237.jpg,short person in middle,435640,469929,0
+coco_train2014_000000492293.jpg,red bus,166984,166660,0
+coco_train2014_000000144832.jpg,person left,496532,496532,1
+coco_train2014_000000448531.jpg,suitcase to left of kid,1823749,1447076,0
+coco_train2014_000000169653.jpg,batter,556937,449278,0
+coco_train2014_000000106832.jpg,sandwich piece closest,311659,311659,1
+coco_train2014_000000020513.jpg,wine glass left,1497389,1497389,1
+coco_train2014_000000012382.jpg,large zebra on left,590518,590518,1
+coco_train2014_000000348609.jpg,red coat,1258533,1258410,0
+coco_train2014_000000368060.jpg,girls arm left,194160,185564,0
+coco_train2014_000000458633.jpg,cow with horns,71262,71262,1
+coco_train2014_000000580008.jpg,man on bottom right,442199,442199,1
+coco_train2014_000000323213.jpg,sitting woman,508009,457472,0
+coco_train2014_000000051563.jpg,car bottom right corner,352667,352667,1
+coco_train2014_000000047198.jpg,left giraffe,596337,596337,1
+coco_train2014_000000094459.jpg,black can,1882073,1535349,0
+coco_train2014_000000302103.jpg,cook in middle back to camera,438595,432987,0
+coco_train2014_000000385401.jpg,laptop being used,1102050,484475,0
+coco_train2014_000000081810.jpg,left white chair,2193195,2193195,1
+coco_train2014_000000104277.jpg,blond lower left,2011709,2011709,1
+coco_train2014_000000462957.jpg,standing white shirt,208806,212358,0
+coco_train2014_000000187119.jpg,black veh,137337,137337,1
+coco_train2014_000000270460.jpg,white umbrella second,1831276,1831833,0
+coco_train2014_000000205250.jpg,right guy,523153,523153,1
+coco_train2014_000000569613.jpg,right elephant,582574,582574,1
+coco_train2014_000000328918.jpg,slut on phone,459184,459184,1
+coco_train2014_000000528408.jpg,red teddy,1996468,908800528408,0
+coco_train2014_000000365729.jpg,bottom right urinal,1623506,1624198,0
+coco_train2014_000000270369.jpg,woman on left,183041,183041,1
+coco_train2014_000000109895.jpg,the person on left that you only see a part of,189649,189649,1
+coco_train2014_000000224821.jpg,the left half of the burrito,312080,312080,1
+coco_train2014_000000571541.jpg,red turck close to us,1366141,1366141,1
+coco_train2014_000000162200.jpg,donut on far right,2189331,1078262,0
+coco_train2014_000000083353.jpg,the tree in right corner,25166,1734886,0
+coco_train2014_000000345265.jpg,extreme right guy with white shirt,1703288,463480,0
+coco_train2014_000000035995.jpg,military guy green beret,1725034,1725034,1
+coco_train2014_000000385837.jpg,player on left on right home,1293723,1293723,1
+coco_train2014_000000105685.jpg,baby in arms,475341,1237535,0
+coco_train2014_000000030274.jpg,person with sweater on,554237,442068,0
+coco_train2014_000000181176.jpg,black car,138568,138568,1
+coco_train2014_000000128599.jpg,far left person next to colorful guy,2026099,210311,0
+coco_train2014_000000054318.jpg,bottom bed,1612459,1612459,1
+coco_train2014_000000504566.jpg,guy with red tie,1294018,2165310,0
+coco_train2014_000000521064.jpg,banana closet to the green apple and avocado,1042737,1911647,0
+coco_train2014_000000267779.jpg,couch on left,98603,98603,1
+coco_train2014_000000326092.jpg,arm top of cake,192392,1086810,0
+coco_train2014_000000140738.jpg,white seat cushion behind guy,1933369,216261,0
+coco_train2014_000000391739.jpg,woman second from right tan sweater,540934,539620,0
+coco_train2014_000000337452.jpg,kid on right side red skateboard,1693916,1693174,0
+coco_train2014_000000509269.jpg,left,587409,587409,1
+coco_train2014_000000503478.jpg,glass on left,671266,327927,0
+coco_train2014_000000329058.jpg,right woman,447835,447835,1
+coco_train2014_000000402806.jpg,powdered sugar,1078317,1078317,1
+coco_train2014_000000557628.jpg,man in middle with cup,479243,511466,0
+coco_train2014_000000457976.jpg,on right,278892,278729,0
+coco_train2014_000000557628.jpg,woman on far left,538363,538363,1
+coco_train2014_000000375820.jpg,left screen,29234,29234,1
+coco_train2014_000000308536.jpg,the keyboard on the left with the black mouse ontop,1635586,1635622,0
+coco_train2014_000000416450.jpg,white guy,495915,531432,0
+coco_train2014_000000349170.jpg,crossed legs to the right,547494,547494,1
+coco_train2014_000000331900.jpg,cow on right,73793,73793,1
+coco_train2014_000000312943.jpg,behind fence thing,598965,595522,0
+coco_train2014_000000000716.jpg,lower right kid,234014,225429,0
+coco_train2014_000000075590.jpg,woman,431946,422741,0
+coco_train2014_000000058184.jpg,weird sandwhich thing on plate closest,308291,308291,1
+coco_train2014_000000477828.jpg,small sheep on right,65500,65500,1
+coco_train2014_000000418717.jpg,woman on right,2229035,2229035,1
+coco_train2014_000000420183.jpg,brakley left side front,1060237,1060237,1
+coco_train2014_000000200377.jpg,hot dog you can see all of,566,566,1
+coco_train2014_000000095812.jpg,center mna,461284,461284,1
+coco_train2014_000000074183.jpg,first rowleft,1232607,1232607,1
+coco_train2014_000000521064.jpg,green red apple,1047313,1911647,0
+coco_train2014_000000539647.jpg,person in pink on right,496100,496100,1
+coco_train2014_000000477442.jpg,blue tank top left,1264404,1266330,0
+coco_train2014_000000495609.jpg,elephant on left full body,1410007,1821100,0
+coco_train2014_000000232957.jpg,kid wearing yellow,564805,473041,0
+coco_train2014_000000087518.jpg,person on left,1244671,1244671,1
+coco_train2014_000000483261.jpg,umpire,460201,444811,0
+coco_train2014_000000491273.jpg,male tennis player,479433,479433,1
+coco_train2014_000000128974.jpg,second bike in from left,1362666,1362666,1
+coco_train2014_000000473261.jpg,woman using computer,529362,529362,1
+coco_train2014_000000505884.jpg,dad,2156546,496098,0
+coco_train2014_000000009185.jpg,biggest front orange,1051421,1052778,0
+coco_train2014_000000000909.jpg,monitor on the right,1969493,33140,0
+coco_train2014_000000111002.jpg,sheep in front left side,276941,276941,1
+coco_train2014_000000332976.jpg,orange cat,53077,52804,0
+coco_train2014_000000112040.jpg,bright blue cab left,2050514,2050514,1
+coco_train2014_000000489971.jpg,animal laying in front,76240,199151,0
+coco_train2014_000000501177.jpg,guy left,513015,513811,0
+coco_train2014_000000170689.jpg,baby left,440304,440304,1
+coco_train2014_000000572949.jpg,second guy from right white shirt,497043,426784,0
+coco_train2014_000000217268.jpg,standing guy,221152,221152,1
+coco_train2014_000000363252.jpg,guy on right,2151917,2151917,1
+coco_train2014_000000316238.jpg,woman in army fatigures second left,561008,562148,0
+coco_train2014_000000246084.jpg,man standing,500109,500538,0
+coco_train2014_000000185291.jpg,man in blue,205149,205149,1
+coco_train2014_000000051563.jpg,horse in the middle,53977,53977,1
+coco_train2014_000000051563.jpg,left cop,213267,53977,0
+coco_train2014_000000403258.jpg,batter,487310,487310,1
+coco_train2014_000000212628.jpg,cup to the top right of muffin,673777,2119189,0
+coco_train2014_000000135348.jpg,guy with orange back far left no head,518651,491436,0
+coco_train2014_000000084712.jpg,yellow sleeve guy,519465,452027,0
+coco_train2014_000000455079.jpg,girl in dress,520736,539922,0
+coco_train2014_000000253522.jpg,bottom row second from left,1309255,1328331,0
+coco_train2014_000000018290.jpg,catcher,519270,510410,0
+coco_train2014_000000275707.jpg,girl in green pants in front,1738819,1305465,0
+coco_train2014_000000104304.jpg,woman standing,510555,436245,0
+coco_train2014_000000380885.jpg,zebra on right,592403,592403,1
+coco_train2014_000000013318.jpg,closest gril,1703482,1703482,1
+coco_train2014_000000495344.jpg,left umbrella,1427084,1426303,0
+coco_train2014_000000051563.jpg,right most horse,274604,53977,0
+coco_train2014_000000184835.jpg,guy white shirt center,461871,2163192,0
+coco_train2014_000000297171.jpg,small tv closes to us,28750,217766,0
+coco_train2014_000000192319.jpg,blurred shape back left black white orange,1268218,1045436,0
+coco_train2014_000000081401.jpg,man in black shirt,1266005,1254774,0
+coco_train2014_000000267815.jpg,tallest,453545,453545,1
+coco_train2014_000000144832.jpg,person on right,2204580,2204580,1
+coco_train2014_000000323149.jpg,white van on right,1779758,1779758,1
+coco_train2014_000000286116.jpg,woman on right,1761694,1761694,1
+coco_train2014_000000365138.jpg,right bike,151338,151338,1
+coco_train2014_000000300624.jpg,yellow,473208,473208,1
+coco_train2014_000000157714.jpg,teddy that is closest to the girl,1160488,476845,0
+coco_train2014_000000154212.jpg,white and light brown breasts,1088079,1089557,0
+coco_train2014_000000018780.jpg,pizza on bottom,1076392,1076392,1
+coco_train2014_000000540464.jpg,cloest bunch right banana,1545000,1545000,1
+coco_train2014_000000273197.jpg,left horse,55261,55261,1
+coco_train2014_000000080634.jpg,left side of pizza,1074814,1074814,1
+coco_train2014_000000433647.jpg,yellow cake bottom left,1085085,1084631,0
+coco_train2014_000000264781.jpg,guy jumping in sweatpants,424411,425719,0
+coco_train2014_000000266442.jpg,giraffe nearest,600247,601183,0
+coco_train2014_000000409754.jpg,bottom right corner,1898843,1532467,0
+coco_train2014_000000488127.jpg,person to left if man in fatigues front,1296107,1270412,0
+coco_train2014_000000557628.jpg,far right guy,511466,511466,1
+coco_train2014_000000566798.jpg,man on left,2154286,560745,0
+coco_train2014_000000222506.jpg,first umbrella,282354,286128,0
+coco_train2014_000000308463.jpg,red flower pot in middle,1955523,181234,0
+coco_train2014_000000133940.jpg,kid on right,1718570,1718570,1
+coco_train2014_000000384836.jpg,giraffe in the middle,600166,600166,1
+coco_train2014_000000412657.jpg,computer,1626280,465332,0
+coco_train2014_000000272729.jpg,the car on the left,136156,136156,1
+coco_train2014_000000083448.jpg,right cow,2177069,2177069,1
+coco_train2014_000000542936.jpg,adult zebra,592121,589631,0
+coco_train2014_000000164381.jpg,man on le t wglasses,1726954,1726954,1
+coco_train2014_000000568272.jpg,ass,1822289,588904,0
+coco_train2014_000000124580.jpg,left girl,514062,513972,0
+coco_train2014_000000363671.jpg,cut up apples,1048605,1048605,1
+coco_train2014_000000078836.jpg,man far right,1331351,1331351,1
+coco_train2014_000000125350.jpg,man on right playing game,481434,491069,0
+coco_train2014_000000510680.jpg,left top banana,1544047,1542389,0
+coco_train2014_000000385401.jpg,black computer typing,1102050,484475,0
+coco_train2014_000000466825.jpg,right side of table in foreground,1962580,1085249,0
+coco_train2014_000000508429.jpg,guy that is main point,1201383,1201383,1
+coco_train2014_000000204529.jpg,second wine glass from the left,666556,664235,0
+coco_train2014_000000257804.jpg,dark head left of silver phone,558705,430627,0
+coco_train2014_000000387849.jpg,train,172463,172463,1
+coco_train2014_000000431400.jpg,guy in front on bike,1213689,1213689,1
+coco_train2014_000000344259.jpg,bototmright oranges,1051173,1051173,1
+coco_train2014_000000279415.jpg,left girl,459261,459261,1
+coco_train2014_000000054805.jpg,gangsta teddy bear,1163101,1163101,1
+coco_train2014_000000305224.jpg,pink area just below girl butt,2224135,448826,0
+coco_train2014_000000006051.jpg,person sitting in front,200817,1737650,0
+coco_train2014_000000267871.jpg,third chair from left,1582768,1602982,0
+coco_train2014_000000387717.jpg,pizza top,2117386,1076881,0
+coco_train2014_000000314920.jpg,left one,8595,8595,1
+coco_train2014_000000521618.jpg,top sheep,63837,213595,0
+coco_train2014_000000090444.jpg,arm on right,546692,546692,1
+coco_train2014_000000079111.jpg,bowl wit apples,1037875,1902616,0
+coco_train2014_000000078322.jpg,fourth from right,1226520,1327025,0
+coco_train2014_000000313434.jpg,man in red,204398,251243,0
+coco_train2014_000000399354.jpg,seat on front right,1812521,1813547,0
+coco_train2014_000000316971.jpg,front girl,1208733,1208733,1
+coco_train2014_000000256546.jpg,the pizza slice has sauce on it,1923938,1570617,0
+coco_train2014_000000436620.jpg,man with arm around woman,511202,2163013,0
+coco_train2014_000000550760.jpg,man holding child,456926,566114,0
+coco_train2014_000000462957.jpg,person on far right standing,263885,212358,0
+coco_train2014_000000096596.jpg,the man looking straight at you,533278,538267,0
+coco_train2014_000000399880.jpg,man in fur coat middle,1739578,1255986,0
+coco_train2014_000000287608.jpg,little bear,1160949,1717146,0
+coco_train2014_000000326209.jpg,right girafe,601902,601902,1
+coco_train2014_000000347167.jpg,laptop table,419789,1103723,0
+coco_train2014_000000215421.jpg,blue right,1153578,1153578,1
+coco_train2014_000000133492.jpg,a soccer player wearing white,1312894,1312894,1
+coco_train2014_000000477442.jpg,table in front of lady in red,1617424,1264404,0
+coco_train2014_000000455677.jpg,little girl,436980,436980,1
+coco_train2014_000000246084.jpg,sitting guy,500538,500538,1
+coco_train2014_000000249429.jpg,lounge chair on back left side,1935547,1930851,0
+coco_train2014_000000264741.jpg,man green shirt,192428,1719002,0
+coco_train2014_000000339913.jpg,man outside of bus on right,227751,220135,0
+coco_train2014_000000405520.jpg,chef,508408,445015,0
+coco_train2014_000000453620.jpg,cat on right,1816703,1816703,1
+coco_train2014_000000247818.jpg,white shirt,219062,2162631,0
+coco_train2014_000000451337.jpg,pale green chair,1940898,113548,0
+coco_train2014_000000442771.jpg,bike with yellow sticking out from rest of bikes,1769067,1769067,1
+coco_train2014_000000308180.jpg,guy,189967,188102,0
+coco_train2014_000000360719.jpg,car right,46988,46988,1
+coco_train2014_000000322726.jpg,bird on the top,41406,40516,0
+coco_train2014_000000363363.jpg,left giraffe,594850,1414366,0
+coco_train2014_000000425063.jpg,chocolate donut second from right in front row,2117983,906000425063,0
+coco_train2014_000000138131.jpg,no shirt,514701,1725659,0
+coco_train2014_000000488127.jpg,center white chick,1296107,1270412,0
+coco_train2014_000000425063.jpg,sprinkled donut on top next to glazed donut,1573038,906000425063,0
+coco_train2014_000000051563.jpg,person on left,213267,214008,0
+coco_train2014_000000485173.jpg,bottomleft white goat,1818720,67734,0
+coco_train2014_000000238589.jpg,man in front facing,1287091,1213733,0
+coco_train2014_000000320059.jpg,lady smiling,540661,540661,1
+coco_train2014_000000046055.jpg,vase on left flowers,1154358,1154358,1
+coco_train2014_000000267779.jpg,her,205145,205145,1
+coco_train2014_000000175112.jpg,umpire,527581,1710244,0
+coco_train2014_000000534772.jpg,blue shirt blue hat bottom center,1329583,1329583,1
+coco_train2014_000000385505.jpg,guy sitting down in a green hat,1248881,493447,0
+coco_train2014_000000528224.jpg,28,471373,422552,0
+coco_train2014_000000452619.jpg,orange umbrella,281303,281303,1
+coco_train2014_000000485800.jpg,left guy,532123,531523,0
+coco_train2014_000000092646.jpg,butt directly in middle,522134,492354,0
+coco_train2014_000000351397.jpg,white bear on the bottom,1675705,1673848,0
+coco_train2014_000000233871.jpg,woman with cheetah shirt,2162201,530832,0
+coco_train2014_000000034810.jpg,guy in black not jumping,495308,495308,1
+coco_train2014_000000399880.jpg,guy with white had,1309724,1255986,0
+coco_train2014_000000053672.jpg,green jersey,506811,2149054,0
+coco_train2014_000000511642.jpg,car on right,347392,347392,1
+coco_train2014_000000298481.jpg,left chair back facing us,1601329,1600423,0
+coco_train2014_000000457800.jpg,pink and white girl,1229523,446992,0
+coco_train2014_000000422064.jpg,far left person,494979,494979,1
+coco_train2014_000000279882.jpg,black car on the left of the guy with no shirt,1797379,190960,0
+coco_train2014_000000037719.jpg,hands in the foreground,1715523,462796,0
+coco_train2014_000000521184.jpg,lady in capri pants standing in foreground,183507,199658,0
+coco_train2014_000000128106.jpg,kid on the board,1712098,495851,0
+coco_train2014_000000062038.jpg,center wine glass tiny amount of dark wine,666110,1536949,0
+coco_train2014_000000570178.jpg,bigger broccoli,1059389,714202,0
+coco_train2014_000000139728.jpg,rim of plate with all the food,1037894,2218676,0
+coco_train2014_000000224838.jpg,woman on right,509110,509110,1
+coco_train2014_000000158051.jpg,mom,430126,502134,0
+coco_train2014_000000422064.jpg,tallest boy,426008,426008,1
+coco_train2014_000000329141.jpg,bottom right container,712948,312559,0
+coco_train2014_000000424844.jpg,woman,467020,467020,1
+coco_train2014_000000307322.jpg,monitor which looks like a camera in center,35909,191825,0
+coco_train2014_000000455667.jpg,front most bike,155131,155131,1
+coco_train2014_000000515401.jpg,right suitcase,1184887,1184887,1
+coco_train2014_000000079722.jpg,book to far rightwhite,1142586,1653338,0
+coco_train2014_000000131913.jpg,shirtless man,1228233,1257965,0
+coco_train2014_000000284964.jpg,left girl,493906,493906,1
+coco_train2014_000000076781.jpg,front and center elephant,582750,582750,1
+coco_train2014_000000097411.jpg,right eye of the pizza,1077946,1077537,0
+coco_train2014_000000358789.jpg,spectator far left,1229003,558537,0
+coco_train2014_000000149440.jpg,darker blue umbrella second in from top right corner,1830806,902800149440,0
+coco_train2014_000000243153.jpg,far left girl,514646,514646,1
+coco_train2014_000000248579.jpg,guy on left with beard and guitar,1219163,1316770,0
+coco_train2014_000000061159.jpg,man standing under umbrella,523513,1745316,0
+coco_train2014_000000123920.jpg,batter,1212834,1212834,1
+coco_train2014_000000289866.jpg,guy on left,211392,211392,1
+coco_train2014_000000453620.jpg,right one,1816703,1816510,0
+coco_train2014_000000498639.jpg,girl on left in the back,1220579,1220579,1
+coco_train2014_000000088663.jpg,top left blck pants,1293235,1256040,0
+coco_train2014_000000034616.jpg,truck left behind guys,400654,425159,0
+coco_train2014_000000256546.jpg,slice on bottom middle with green olives,1923733,1570617,0
+coco_train2014_000000078572.jpg,trailer of truck,2171820,2171891,0
+coco_train2014_000000197222.jpg,left z,592571,592571,1
+coco_train2014_000000087248.jpg,white tshirt,1229503,1743397,0
+coco_train2014_000000422064.jpg,right person,442108,442108,1
+coco_train2014_000000170689.jpg,baby left,440304,440304,1
+coco_train2014_000000235802.jpg,motorcycle right,365202,365202,1
+coco_train2014_000000443741.jpg,lady,455697,455697,1
+coco_train2014_000000139324.jpg,left kid,475642,461691,0
+coco_train2014_000000064619.jpg,arm behind the guy,1727982,454150,0
+coco_train2014_000000542452.jpg,bottom left blue shirt woman,1331888,1331888,1
+coco_train2014_000000567964.jpg,white shirt,455753,457754,0
+coco_train2014_000000231320.jpg,clock bottom right,1666879,1666348,0
+coco_train2014_000000424844.jpg,the girl,467020,467020,1
+coco_train2014_000000387356.jpg,wanker with hot pink tie,457126,439489,0
+coco_train2014_000000521366.jpg,lady,190163,190163,1
+coco_train2014_000000056604.jpg,top right girl,210974,195694,0
+coco_train2014_000000014709.jpg,kneeling,430521,430521,1
+coco_train2014_000000428109.jpg,banana in back top almost middle,1042745,1041727,0
+coco_train2014_000000055237.jpg,back row on left woman,515701,1757100,0
+coco_train2014_000000306267.jpg,woman lower left corner,1276895,1254767,0
+coco_train2014_000000061159.jpg,guy holding umbrella,523513,1745316,0
+coco_train2014_000000403258.jpg,batter,487310,487310,1
+coco_train2014_000000074996.jpg,player,184211,184211,1
+coco_train2014_000000002964.jpg,third bottle from the left,91245,1128849,0
+coco_train2014_000000013372.jpg,third boat from left,180464,176101,0
+coco_train2014_000000501710.jpg,left horse butt,56879,56879,1
+coco_train2014_000000314237.jpg,ketchup drizzle,2217775,1911041,0
+coco_train2014_000000371871.jpg,teddy with x eye,1674413,1674413,1
+coco_train2014_000000077650.jpg,woman far right,491419,475600,0
+coco_train2014_000000232957.jpg,woman left,473041,473041,1
+coco_train2014_000000064092.jpg,horse,58314,58314,1
+coco_train2014_000000251368.jpg,area in between the dogs head and guys leg,129736,202157,0
+coco_train2014_000000116824.jpg,just back of frt,64243,61934,0
+coco_train2014_000000461996.jpg,adult in pink,209666,252754,0
+coco_train2014_000000518918.jpg,broccoli by the spoon it is on the left plate,1059358,1040430,0
+coco_train2014_000000503227.jpg,the chocolate covered donut in the middle,1081455,2189154,0
+coco_train2014_000000450457.jpg,third zebra,592988,591275,0
+coco_train2014_000000390749.jpg,kid,1281639,2149590,0
+coco_train2014_000000562063.jpg,women in bathing suit far left,1269751,1269751,1
+coco_train2014_000000022928.jpg,left doge,15744,15744,1
+coco_train2014_000000023967.jpg,man right,1754698,1754698,1
+coco_train2014_000000243717.jpg,blue vehicle,169017,169017,1
+coco_train2014_000000545793.jpg,middle person,1717376,1717376,1
+coco_train2014_000000391739.jpg,man far right,539620,539620,1
+coco_train2014_000000387356.jpg,middle bitch,521883,439489,0
+coco_train2014_000000399880.jpg,second from left,1739578,1294725,0
+coco_train2014_000000197651.jpg,man white shirt,524949,527499,0
+coco_train2014_000000544109.jpg,lady top,463745,1726734,0
+coco_train2014_000000079722.jpg,joy,1659640,1653338,0
+coco_train2014_000000504769.jpg,orange vest,207632,156667,0
+coco_train2014_000000274786.jpg,left brown horse butt,274838,274920,0
+coco_train2014_000000269890.jpg,front lady,227053,227053,1
+coco_train2014_000000305224.jpg,the pink bag the part that is touching the green bag,2224135,2224135,1
+coco_train2014_000000532505.jpg,couch on right,111415,113013,0
+coco_train2014_000000477442.jpg,blue shirt woman,1264404,1264404,1
+coco_train2014_000000330223.jpg,main chick,476328,491914,0
+coco_train2014_000000139728.jpg,left sandwich,2218676,2218676,1
+coco_train2014_000000218984.jpg,left basket thingie,1992589,1992589,1
+coco_train2014_000000078307.jpg,right bike front,1195800,365283,0
+coco_train2014_000000127388.jpg,left person,478373,478373,1
+coco_train2014_000000305224.jpg,pink bean bag under brown boot,2224135,2224135,1
+coco_train2014_000000152556.jpg,main girl,464671,464671,1
+coco_train2014_000000284964.jpg,girl on the right giving high five,465067,465067,1
+coco_train2014_000000498770.jpg,broccoliat top of phot,1060436,1059329,0
+coco_train2014_000000098641.jpg,left man on bench,1319632,1319632,1
+coco_train2014_000000205069.jpg,woman in british flag dress,211289,202852,0
+coco_train2014_000000289782.jpg,truck big,395442,395442,1
+coco_train2014_000000358789.jpg,person on far left in background,1229003,558537,0
+coco_train2014_000000489971.jpg,animal on right,77022,199151,0
+coco_train2014_000000498770.jpg,brocoli lower right,1058415,1059329,0
+coco_train2014_000000274770.jpg,orange on the right,1053652,456915,0
+coco_train2014_000000184578.jpg,big elephant butt,2175096,2175096,1
+coco_train2014_000000035995.jpg,bald head,1269922,1725034,0
+coco_train2014_000000264502.jpg,lady left,2153923,2153923,1
+coco_train2014_000000139068.jpg,right kid,489942,489942,1
+coco_train2014_000000402042.jpg,left man,1726408,1726408,1
+coco_train2014_000000433647.jpg,bottom left cake,1085085,1084631,0
+coco_train2014_000000346712.jpg,middle boy,474465,527280,0
+coco_train2014_000000324923.jpg,mans head bottom left,2161859,518388,0
+coco_train2014_000000326092.jpg,pastry chef,191002,191002,1
+coco_train2014_000000417006.jpg,right,1113153,1111333,0
+coco_train2014_000000318203.jpg,bald head,195011,194743,0
+coco_train2014_000000470618.jpg,box van bottom left,1372961,1353697,0
+coco_train2014_000000103510.jpg,the whole bowl,718119,718119,1
+coco_train2014_000000018370.jpg,motorcycle on the right,151820,151820,1
+coco_train2014_000000143258.jpg,cup of coffee in upper right,1880323,1882154,0
+coco_train2014_000000024086.jpg,lady to the left,487366,487366,1
+coco_train2014_000000394992.jpg,lower row second from left,1296383,1239443,0
+coco_train2014_000000290072.jpg,left board,651567,651567,1
+coco_train2014_000000244171.jpg,middle front person,1209591,1270454,0
+coco_train2014_000000306267.jpg,short black hair backpack lady,1288111,1254767,0
+coco_train2014_000000263516.jpg,striped shirt behind birthday child,217632,202756,0
+coco_train2014_000000242506.jpg,leftmost in this image,172766,172184,0
+coco_train2014_000000270248.jpg,catcher,458848,444513,0
+coco_train2014_000000562014.jpg,woman in purple standing up,466336,450903,0
+coco_train2014_000000211576.jpg,elephant on left,584955,582475,0
+coco_train2014_000000326350.jpg,person on the right side,1271599,1271599,1
+coco_train2014_000000108375.jpg,woman in purple shirt,1329842,1329842,1
+coco_train2014_000000170689.jpg,suitcase kids are sitting in,1185913,460709,0
+coco_train2014_000000484108.jpg,guy on left,467111,467111,1
+coco_train2014_000000205069.jpg,front pink,202852,164002,0
+coco_train2014_000000248221.jpg,closest bus,168349,168349,1
+coco_train2014_000000485868.jpg,short lady,187466,217610,0
+coco_train2014_000000016465.jpg,man in white,477891,477891,1
+coco_train2014_000000303370.jpg,police officer second from left,1760756,1747217,0
+coco_train2014_000000120155.jpg,little boy gray shirt left,505681,429994,0
+coco_train2014_000000253251.jpg,plant boy is carrying,22565,204303,0
+coco_train2014_000000084114.jpg,boy front,542503,542503,1
+coco_train2014_000000283479.jpg,scientific american,1144774,310273,0
+coco_train2014_000000066637.jpg,front blue shirt dude lady man women,1220673,1220673,1
+coco_train2014_000000010727.jpg,person way left cut off,1717325,1760408,0
+coco_train2014_000000468836.jpg,guy on left,503752,503752,1
+coco_train2014_000000121938.jpg,police woman left,186931,186931,1
+coco_train2014_000000195525.jpg,striped shirt,512233,512233,1
+coco_train2014_000000387717.jpg,slice at 12 oclock,2117386,1076881,0
+coco_train2014_000000078322.jpg,third player from left,1313117,1313117,1
+coco_train2014_000000009185.jpg,right orange middle,1556279,1052778,0
+coco_train2014_000000515401.jpg,luggage with cat,1183566,1184887,0
+coco_train2014_000000471096.jpg,elephant on right,583859,583859,1
+coco_train2014_000000080521.jpg,left man,473278,473278,1
+coco_train2014_000000276460.jpg,lady with cake,493022,1719083,0
+coco_train2014_000000062348.jpg,something bottom right with a white stripe,1940654,1038877,0
+coco_train2014_000000022890.jpg,bed on the left,2194044,2194044,1
+coco_train2014_000000035844.jpg,bus in very bottom left,1778500,1787448,0
+coco_train2014_000000550311.jpg,a black behind next to the white elderly guy,530259,530259,1
+coco_train2014_000000253049.jpg,seasame doughnut top row third from left,1080286,1083379,0
+coco_train2014_000000488127.jpg,soldier in the back on the right,1275327,1270412,0
+coco_train2014_000000370162.jpg,bald guy on left,1262318,1262318,1
+coco_train2014_000000152479.jpg,middle guy with glass,468981,487556,0
+coco_train2014_000000410574.jpg,center dude,1258414,1287880,0
+coco_train2014_000000269532.jpg,sheep in the front,61001,277216,0
+coco_train2014_000000317573.jpg,person with green shirt top right,464119,464119,1
+coco_train2014_000000573632.jpg,upper right bowl,710670,312154,0
+coco_train2014_000000269160.jpg,blue car,363039,356194,0
+coco_train2014_000000572949.jpg,man in jersey,2160383,1709303,0
+coco_train2014_000000313164.jpg,woman sitting on back,1214523,1306273,0
+coco_train2014_000000080590.jpg,tall bottle on left says blanc,288317,2183125,0
+coco_train2014_000000326841.jpg,yellow,172590,172590,1
+coco_train2014_000000248733.jpg,skiier on left,501871,501871,1
+coco_train2014_000000149616.jpg,man on right,208571,208571,1
+coco_train2014_000000340971.jpg,wire chair,102741,112820,0
+coco_train2014_000000162200.jpg,glazed donut at bottom,1078262,1078262,1
+coco_train2014_000000024026.jpg,left the hand,1716403,1716403,1
+coco_train2014_000000260932.jpg,girl,454777,526649,0
+coco_train2014_000000562063.jpg,woman sitting,434937,434937,1
+coco_train2014_000000112040.jpg,white bus,167496,2050514,0
+coco_train2014_000000047198.jpg,right giraffe,598035,598035,1
+coco_train2014_000000041005.jpg,middle man,498258,498258,1
+coco_train2014_000000452619.jpg,left kid,456120,456120,1
+coco_train2014_000000577399.jpg,smaller child over sink,2229146,2229114,0
+coco_train2014_000000098631.jpg,middle fan above red,1830815,1428814,0
+coco_train2014_000000133940.jpg,person in front with glasses,512375,512375,1
+coco_train2014_000000434201.jpg,apple in the front on the left,1549825,1550858,0
+coco_train2014_000000051563.jpg,man on right riding horse,252760,53977,0
+coco_train2014_000000363363.jpg,left girafee,594850,1414366,0
+coco_train2014_000000241208.jpg,batter hitting the ball,1273736,1289785,0
+coco_train2014_000000319644.jpg,second from left front row,1228387,1202916,0
+coco_train2014_000000376573.jpg,snowboarder with blue pants,451446,1706453,0
+coco_train2014_000000233878.jpg,bowl of jelly behind mac and cheese,1532391,1898407,0
+coco_train2014_000000438331.jpg,girl in blue jacket,263107,208197,0
+coco_train2014_000000438331.jpg,bike,148821,148821,1
+coco_train2014_000000259104.jpg,silver remote third from left,1108849,1112685,0
+coco_train2014_000000390963.jpg,guy on the right,486960,486960,1
+coco_train2014_000000067615.jpg,batter,509448,509448,1
+coco_train2014_000000313434.jpg,red shirt left,204398,204398,1
+coco_train2014_000000524710.jpg,bottom knife,698438,391122,0
+coco_train2014_000000516263.jpg,right zebra,593371,593371,1
+coco_train2014_000000085960.jpg,middle ship toy,249963,1376778,0
+coco_train2014_000000035844.jpg,white car left corner,1778500,1787448,0
+coco_train2014_000000355922.jpg,white area left of 59 vase,1670211,1155682,0
+coco_train2014_000000339499.jpg,batter,517690,517690,1
+coco_train2014_000000233871.jpg,far right lady red,492274,530832,0
+coco_train2014_000000335865.jpg,object far left above flower,29189,29252,0
+coco_train2014_000000101369.jpg,guy on the rightit was a little lower,568800,492899,0
+coco_train2014_000000438331.jpg,three people on bike,148821,148821,1
+coco_train2014_000000079722.jpg,joy book,1659640,1653338,0
+coco_train2014_000000260010.jpg,man in back of batter,517000,424185,0
+coco_train2014_000000444010.jpg,nasty fat chick in middle,1200757,1200757,1
+coco_train2014_000000080521.jpg,guy on right,498045,498045,1
+coco_train2014_000000184761.jpg,baby brown cow in front,71919,71919,1
+coco_train2014_000000259104.jpg,second 2 left,1112416,1112685,0
+coco_train2014_000000309706.jpg,unoccupied bench bottom center,2125874,427788,0
+coco_train2014_000000255375.jpg,brunette on right,484704,1687413,0
+coco_train2014_000000112040.jpg,blue truck,400858,400858,1
+coco_train2014_000000327843.jpg,man to left,450314,450314,1
+coco_train2014_000000183602.jpg,lady in blue shirt,187781,223078,0
+coco_train2014_000000480908.jpg,mom,207617,207617,1
+coco_train2014_000000015554.jpg,the station wagonsuv in the left far corner,359401,344678,0
+coco_train2014_000000161757.jpg,animal on right,1817954,62630,0
+coco_train2014_000000504878.jpg,middle box third row from right,1983674,427428,0
+coco_train2014_000000073610.jpg,man mirror reflection,1220604,199759,0
+coco_train2014_000000518918.jpg,bowl on right,1040469,1040469,1
+coco_train2014_000000319644.jpg,bottom right boy knelling,1685524,1202916,0
+coco_train2014_000000358788.jpg,chocolate eclair,2189258,1577724,0

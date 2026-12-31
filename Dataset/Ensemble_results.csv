@@ -1,0 +1,7 @@
+Model,val acc (%),testA acc (%),testB acc (%),test A+B pooled (%),val macro P (%),val macro R (%),val macro F1 (%),Members
+ResNet-18 + BiGRU,79.78,78.89,81.96,80.35,78.44,77.34,77.73,1
+EfficientNet-B0 + DistilBERT,79.16,78.06,80.73,79.32,75.82,74.19,74.62,1
+MobileNetV4 + BiGRU,78.33,78.03,79.37,78.66,73.54,73.05,73.23,1
+MobileNetV4 + MobileBERT,77.8,77.57,78.25,77.89,73.17,72.89,72.88,1
+Top-3 ensemble,82.68,81.85,84.0,82.87,80.98,79.4,79.71,3
+All-4 ensemble,82.76,82.36,83.65,82.97,80.12,79.49,79.63,4
