@@ -86,7 +86,7 @@ def main() -> int:
     )
     parser.add_argument("--hf-repo", default=DEFAULT_HF_REPO, help="HF dataset repo ID")
     parser.add_argument("--token", default=None, help="HF token (default: HF_TOKEN or cached login)")
-    parser.add_argument("--batch-size", type=int, default=500, help="Files per commit")
+    parser.add_argument("--batch-size", type=int, default=9500, help="Files per commit (keep low to stay under HF's 128 commits/hour)")
     parser.add_argument("--shard-size", type=int, default=9500, help="Max images per HF subfolder")
     parser.add_argument("--private", action="store_true", help="Create a private HF dataset repo")
     parser.add_argument("--skip-annotations", action="store_true", help="Upload only the JPG images")
