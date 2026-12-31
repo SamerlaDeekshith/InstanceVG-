@@ -26,6 +26,25 @@ and config in this repo):
 > **Security:** `.env` is git-ignored. Do not commit real `HF_TOKEN`/GitHub
 > tokens to this public repo. Public downloads need no token.
 
+### Latest status (updated 2026-12-31, after training audit)
+
+- **Dataset:** complete — all 82,783 COCO JPGs + annotations are on Hugging Face,
+  and the 9 oversized `Dataset/` files (`instances.json` + 8 full feature caches)
+  are uploaded under `Dataset/` on the same HF repo (Drive remains a mirror).
+  `python scripts/download_oversized.py` restores them.
+- **Training:** NOT fully complete. Full candidate-selection runs are done for
+  MobileNetV4 (with/without category), ResNet-18, EfficientNet-B0 (+BiGRU) and two
+  fine-tunes; ensemble results exist. Still pending on GPU: **full `yolo26n_bigru`**,
+  **`mobilevit_tinybert`**, **fine-tune `mobilenetv4_bigru`**, **fine-tune
+  `mobilenetv4_mobilebert`**, and the **`InstanceVG/` pipeline** runs. Details and
+  exact commands are in section 6.6.
+- **Local machine:** CPU-only (no CUDA), so the remaining full runs require a GPU
+  (e.g. Colab T4). The earlier session did not execute training; it copied the
+  existing Drive results into `Dataset/`.
+- **HF token:** active and needed for the rest of the project (uploading results /
+  caches). Do not revoke it until project completion. Keep it out of committed
+  files; set it locally in `.env` or `HF_TOKEN`.
+
 ---
 
 ## 1. What is in this repository
