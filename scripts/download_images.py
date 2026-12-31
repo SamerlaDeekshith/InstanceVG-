@@ -9,6 +9,9 @@ By default files are written to '../InstanceVG Dataset', recreating:
     refcoco/instances.json
     refcoco/refs(unc).p
     refcoco/refs(google).p
+
+The HF repo stores images in part_*/ subfolders (10,000-files-per-directory
+limit); this script flattens them into train2014-001/train2014/.
 """
 
 import argparse
@@ -47,6 +50,26 @@ def main() -> int:
         max_workers=args.max_workers,
     )
 
+    image_dir = output / "train2014-001" / "train2014"
+    shards = sorted(p for p in image_dir.glob("part_*") if p.is_dir())
+    moved = 0
+    for shard in shards:
+        for src in shard.iterdir():
+            if src.is_file():
+                dst = image_dir / src.name
+                if dst.exists() and dst.stat().st_size == src.stat().st_size:
+                    src.unlink()
+                else:
+                    shutil.move(str(src), str(dst))
+                moved += 1
+        shard.rmdir()
+    if shards:
+        print(f"Flattened {moved} images from {len(shards)} shards into {image_dir}")
+
+    cache = output / ".cache"
+    if cache.is_dir():
+        shutil.rmtree(cache)
+
     gz = output / "refcoco" / "instances.json.gz"
     raw = output / "refcoco" / "instances.json"
     if gz.is_file() and not raw.is_file():
@@ -58,7 +81,6 @@ def main() -> int:
     if records.is_file():
         data = json.loads(records.read_text(encoding="utf-8"))
         files = {r["image_file"] for r in data}
-        image_dir = output / "train2014-001" / "train2014"
         missing = [f for f in sorted(files) if not (image_dir / f).is_file()]
         print(f"Verified {len(files) - len(missing)}/{len(files)} referenced images")
         if missing:

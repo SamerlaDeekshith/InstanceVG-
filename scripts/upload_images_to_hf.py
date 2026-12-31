@@ -6,6 +6,10 @@ Run once from the machine that has the local 'InstanceVG Dataset' folder:
     hf auth login            # or set HF_TOKEN
     python scripts/upload_images_to_hf.py
 
+Hugging Face allows at most 10,000 files per directory, so the JPGs are stored
+in sharded subfolders (part_00/, part_01/, ...) on HF. download_images.py
+rebuilds the flat local train2014-001/train2014/ layout expected by the project.
+
 Uploads in small commits and skips files already present in the HF repo, so it
 can be interrupted and resumed safely.
 """
@@ -18,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-from huggingface_hub import CommitOperationAdd, HfApi
+from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi
 
 DEFAULT_HF_REPO = "deekshith09/InstanceVG-COCO"
 ANNOTATIONS = [
@@ -27,6 +31,7 @@ ANNOTATIONS = [
     "refcoco/refs(unc).p",
     "refcoco/refs(google).p",
 ]
+IMAGE_PREFIX = "train2014-001/train2014"
 DATASET_CARD = """---
 license: other
 license_name: coco-and-flickr
@@ -41,7 +46,9 @@ pretty_name: InstanceVG COCO / RefCOCO images
 
 COCO train2014 images and RefCOCO annotations used by the InstanceVG project.
 
-- `train2014-001/train2014/`: 82,783 COCO train2014 JPG images (~13.7 GB)
+- `train2014-001/train2014/part_*/`: 82,783 COCO train2014 JPG images (~13.7 GB),
+  sharded into subfolders of at most 9,500 files to satisfy the HF 10,000-files-per-directory limit.
+  Run `scripts/download_images.py` to rebuild the flat local folder layout.
 - `refcoco_records.json`: 142,210 referring-expression records
 - `refcoco/instances.json.gz`: gzipped COCO-format instances (19,994 images, 196,771 annotations, 80 categories)
 - `refcoco/refs(unc).p`, `refcoco/refs(google).p`: RefCOCO refs
@@ -49,6 +56,24 @@ COCO train2014 images and RefCOCO annotations used by the InstanceVG project.
 Images are Flickr-licensed (see the `licenses` field of `instances.json`);
 annotations are CC BY 4.0. See https://cocodataset.org/#termsofuse.
 """
+
+
+def commit_with_retry(api: HfApi, repo_id: str, operations, message: str, batch_label: str) -> None:
+    for attempt in range(1, 4):
+        try:
+            api.create_commit(
+                repo_id=repo_id,
+                operations=operations,
+                commit_message=message,
+                repo_type="dataset",
+                num_threads=8,
+            )
+            return
+        except Exception as exc:
+            print(f"{batch_label}: attempt {attempt} failed: {exc}", file=sys.stderr)
+            if attempt == 3:
+                raise
+            time.sleep(5 * attempt)
 
 
 def main() -> int:
@@ -62,6 +87,7 @@ def main() -> int:
     parser.add_argument("--hf-repo", default=DEFAULT_HF_REPO, help="HF dataset repo ID")
     parser.add_argument("--token", default=None, help="HF token (default: HF_TOKEN or cached login)")
     parser.add_argument("--batch-size", type=int, default=500, help="Files per commit")
+    parser.add_argument("--shard-size", type=int, default=9500, help="Max images per HF subfolder")
     parser.add_argument("--private", action="store_true", help="Create a private HF dataset repo")
     parser.add_argument("--skip-annotations", action="store_true", help="Upload only the JPG images")
     parser.add_argument("--dry-run", action="store_true", help="List what would be uploaded")
@@ -72,11 +98,16 @@ def main() -> int:
     if not image_dir.is_dir():
         print(f"Image folder not found: {image_dir}", file=sys.stderr)
         return 1
+    if args.shard_size > 9500:
+        print("--shard-size must be <= 9500 (HF limit is 10,000 files per directory)", file=sys.stderr)
+        return 1
 
     images = sorted(image_dir.glob("*.jpg"))
     print(f"Found {len(images)} JPG images in {image_dir}")
 
-    items: list[tuple[Path, str]] = [(p, f"train2014-001/train2014/{p.name}") for p in images]
+    items: list[tuple[Path | None, str]] = [
+        (p, f"{IMAGE_PREFIX}/part_{i // args.shard_size:02d}/{p.name}") for i, p in enumerate(images)
+    ]
     if not args.skip_annotations:
         gz_target = dataset_dir / "refcoco" / "instances.json.gz"
         raw_instances = gz_target.with_suffix("")
@@ -94,7 +125,8 @@ def main() -> int:
 
     if args.dry_run:
         total_mb = sum(p.stat().st_size for p, _ in items if p is not None) / 1e6
-        print(f"Dry run: {len(items)} files ({total_mb:.1f} MB) to {args.hf_repo}")
+        parts = len({repo_path.split("/")[2] for _, repo_path in items if repo_path.startswith(IMAGE_PREFIX + "/part_")})
+        print(f"Dry run: {len(items)} files ({total_mb:.1f} MB) in {parts} shards -> {args.hf_repo}")
         return 0
 
     token = args.token or os.environ.get("HF_TOKEN")
@@ -106,8 +138,17 @@ def main() -> int:
         exist_ok=True,
     )
     existing = set(api.list_repo_files(args.hf_repo, repo_type="dataset"))
+
+    # Remove any legacy flat images uploaded before sharding was introduced.
+    legacy = [f for f in existing if f.startswith(IMAGE_PREFIX + "/") and f.count("/") == 2 and f.endswith(".jpg")]
+    for start in range(0, len(legacy), args.batch_size):
+        batch = legacy[start : start + args.batch_size]
+        ops = [CommitOperationDelete(path_in_repo=f) for f in batch]
+        commit_with_retry(api, args.hf_repo, ops, f"Remove flat images batch {start // args.batch_size + 1}", f"Cleanup {start}")
+        print(f"Cleanup: deleted {min(start + args.batch_size, len(legacy))}/{len(legacy)} legacy flat files", flush=True)
+
     pending = [(p, repo_path) for p, repo_path in items if repo_path not in existing]
-    print(f"Skipping {len(items) - len(pending)} already-present files; {len(pending)} remaining")
+    print(f"Skipping {len(items) - len(pending)} already-present files; {len(pending)} remaining", flush=True)
 
     for start in range(0, len(pending), args.batch_size):
         batch = pending[start : start + args.batch_size]
@@ -115,21 +156,14 @@ def main() -> int:
         for local, repo_path in batch:
             content = DATASET_CARD.encode("utf-8") if local is None else local
             ops.append(CommitOperationAdd(path_in_repo=repo_path, path_or_fileobj=content))
-        for attempt in range(1, 4):
-            try:
-                api.create_commit(
-                    repo_id=args.hf_repo,
-                    operations=ops,
-                    commit_message=f"Upload batch {start // args.batch_size + 1} ({len(batch)} files)",
-                    repo_type="dataset",
-                    num_threads=8,
-                )
-                break
-            except Exception as exc:  # network hiccup or transient HF error
-                print(f"Batch {start}: attempt {attempt} failed: {exc}", file=sys.stderr)
-                if attempt == 3:
-                    raise
-                time.sleep(5 * attempt)
+        label = f"Batch {start}"
+        commit_with_retry(
+            api,
+            args.hf_repo,
+            ops,
+            f"Upload batch {start // args.batch_size + 1} ({len(batch)} files)",
+            label,
+        )
         done = min(start + args.batch_size, len(pending))
         print(f"Progress: {done}/{len(pending)} files committed", flush=True)
 
