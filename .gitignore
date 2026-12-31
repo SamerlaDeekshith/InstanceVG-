@@ -8,6 +8,18 @@ __pycache__/
 *.py[cod]
 .venv/
 
+# Local secrets/config: only .env.example is tracked
+.env
+.env.local
+
+# Generated InstanceVG project folders/artifacts (not part of source)
+InstanceVG/data/
+InstanceVG/models/
+InstanceVG/results/
+InstanceVG/logs/
+InstanceVG/yolo26n.pt
+Dataset/ft_cache/
+
 # Oversized files from the Drive dataset that exceed GitHub's 100 MB file limit.
 # instances.json is identical to refcoco/instances.json.gz; the feature caches
 # are regenerated automatically on the first run of the training scripts.

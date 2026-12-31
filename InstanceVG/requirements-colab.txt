@@ -1,0 +1,11 @@
+# Keep the Google Colab runtime's CUDA-enabled PyTorch and torchvision.
+# Install only the additional project dependencies; do not replace torch.
+transformers>=5.0
+timm>=1.0.30
+scikit-learn>=1.6
+pandas>=2.2
+matplotlib>=3.9
+seaborn>=0.13
+pillow>=10.0
+openpyxl>=3.1
+ultralytics>=8.4.0

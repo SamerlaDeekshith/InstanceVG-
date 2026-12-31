@@ -1,0 +1,20 @@
+{
+  "records": "data/processed/refcoco_records.json",
+  "instances": "data/annotations/instances.json",
+  "images": "/content/InstanceVG_data/train2014",
+  "output": "results/candidate",
+  "epochs": 10,
+  "batch_size": 8,
+  "learning_rate": 0.0001,
+  "early_stopping_patience": 3,
+  "pca_retained_variance": 0.95,
+  "seeds": [42],
+  "algorithms": [
+    "resnet18_bigru",
+    "efficientnet_b0_distilbert",
+    "mobilenetv4_bigru",
+    "yolo26_bigru",
+    "efficientnet_b0_bigru"
+  ],
+  "pca_conditions": [false, true]
+}

@@ -8,6 +8,23 @@ the JPGs are split into `train2014-001/train2014/part_*/` subfolders of at most
 9,500 files (HF allows 10,000 files per directory); `download_images.py` flattens
 them back into the local layout below.
 
+## Start here (setup & AI handoff)
+
+- **[`AI_HANDOFF.md`](AI_HANDOFF.md)** — complete setup, data, environment,
+  token, cross-link and run instructions (written so another AI agent or a new
+  contributor can bootstrap the repo from scratch).
+- **Quick setup:** `pip install -r requirements.txt` then
+  `python scripts/bootstrap_dataset.py` (see [`.env.example`](.env.example)).
+- **External resources:** GitHub repository is this repo; COCO images and
+  annotations are on Hugging Face at
+  [`deekshith09/InstanceVG-COCO`](https://huggingface.co/datasets/deekshith09/InstanceVG-COCO);
+  the original Drive folder (source of the training scripts/results/checkpoints)
+  is [here](https://drive.google.com/drive/folders/1xXR3vxuU6xmUpgmqYInC2yvBymfBbJEi?usp=sharing).
+- **Second codebase:** the `InstanceVG/` folder contains the `Instance VG`
+  spatial-BiGRU / candidate-selection experiment runner (code, configs, docs);
+  see [`InstanceVG/README.md`](InstanceVG/README.md) and `AI_HANDOFF.md` for
+  its commands.
+
 ## Contents of this repository
 
 | File | Description | Size |
@@ -19,7 +36,12 @@ them back into the local layout below.
 | `scripts/upload_images_to_hf.py` | One-time upload of the local image folder to Hugging Face | — |
 | `scripts/download_images.py` | Download images + annotations and rebuild the original folder layout | — |
 | `scripts/RefCOCO_*.py` | Candidate-selection, hybrid-model, fine-tuning, YOLO26n and ensemble training/evaluation scripts | — |
+| `scripts/run_refcoco.py` | Wrapper that loads `.env`, auto-detects paths and runs any `RefCOCO_*.py` script | — |
+| `scripts/bootstrap_dataset.py` | Prepares `Dataset/` and `InstanceVG/data/` files; optional HF/Drive downloads | — |
+| `scripts/download_from_drive.py` | Downloads the 9 oversized files omitted from GitHub (feature caches + `instances.json`) from Drive | — |
 | `scripts/yolo26n.pt` | YOLO26n COCO-pretrained weights used by `RefCOCO_Run_YOLO26n.py` | 5.5 MB |
+| `InstanceVG/` | Code, configs, requirements and docs of the `Instance VG` project (candidate-selection + direct-box hybrid runners) | — |
+| `requirements.txt`, `.env.example` | Root dependencies for the RefCOCO scripts/helpers and template environment file | — |
 | `Dataset/CandidateSelection_best_*.pth` | Trained candidate-selection checkpoints (ResNet-18, EfficientNet-B0, MobileNetV4, YOLO26n variants) | — |
 | `Dataset/FT_best_*.pth` | Fine-tuned backbone checkpoints | — |
 | `Dataset/*.csv`, `Dataset/*.npz` | Training histories, metrics, validation predictions and ensemble results | — |
@@ -36,9 +58,14 @@ them back into the local layout below.
   run of the corresponding training script; the smaller cache files are included.
 - `Dataset/refcoco_records.json` is identical to `refcoco_records.json` in the
   repo root.
-- The scripts default to a local Windows dataset path; set `EIVG_DATASET_DIR` to
-  the `Dataset` folder and `EIVG_IMAGE_DIR` to the COCO `train2014` image folder,
-  e.g. `set EIVG_DATASET_DIR=%CD%\Dataset`.
+- The original `RefCOCO_*.py` scripts hard-code a local Windows dataset path.
+  Use `python scripts/run_refcoco.py <Script>.py ...` (which reads `.env`,
+  defaults `EIVG_DATASET_DIR` to `Dataset/` and auto-detects the images), or set
+  `EIVG_DATASET_DIR` and `EIVG_IMAGE_DIR` yourself, e.g.
+  `set EIVG_DATASET_DIR=%CD%\Dataset`.
+- Run `python scripts/bootstrap_dataset.py` to create `Dataset/instances.json`,
+  prepare `InstanceVG/data/`, and check the image path. See
+  [`AI_HANDOFF.md`](AI_HANDOFF.md) for the full guide.
 
 RefCOCO official splits in `refcoco_records.json`: `train` 120,624,
 `val` 10,834, `testA` 5,657, `testB` 5,095, covering 19,994 unique images.
