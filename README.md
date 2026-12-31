@@ -38,7 +38,8 @@ them back into the local layout below.
 | `scripts/RefCOCO_*.py` | Candidate-selection, hybrid-model, fine-tuning, YOLO26n and ensemble training/evaluation scripts | — |
 | `scripts/run_refcoco.py` | Wrapper that loads `.env`, auto-detects paths and runs any `RefCOCO_*.py` script | — |
 | `scripts/bootstrap_dataset.py` | Prepares `Dataset/` and `InstanceVG/data/` files; optional HF/Drive downloads | — |
-| `scripts/download_from_drive.py` | Downloads the 9 oversized files omitted from GitHub (feature caches + `instances.json`) from Drive | — |
+| `scripts/download_oversized.py` | Downloads the 9 oversized files omitted from GitHub (feature caches + `instances.json`) from Hugging Face (`--source drive` for the Drive mirror) | — |
+| `scripts/download_from_drive.py` | Downloads the same 9 oversized files from Drive (fallback used by `download_oversized.py --source drive`) | — |
 | `scripts/yolo26n.pt` | YOLO26n COCO-pretrained weights used by `RefCOCO_Run_YOLO26n.py` | 5.5 MB |
 | `InstanceVG/` | Code, configs, requirements and docs of the `Instance VG` project (candidate-selection + direct-box hybrid runners) | — |
 | `requirements.txt`, `.env.example` | Root dependencies for the RefCOCO scripts/helpers and template environment file | — |
@@ -54,8 +55,17 @@ them back into the local layout below.
   `refcoco/instances.json.gz`. Decompress it with:
   `python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('refcoco/instances.json.gz','rb'), open('Dataset/instances.json','wb'))"`
 - Eight large `Dataset/feature_cache/*.pt` files (114 MB–1.9 GB each) are also
-  omitted for the same reason. They are regenerated automatically on the first
-  run of the corresponding training script; the smaller cache files are included.
+  omitted from GitHub for the same reason. They are hosted on Hugging Face under
+  `Dataset/` (Drive mirror available) and can be restored with
+  `python scripts/download_oversized.py`; they are also regenerated
+  automatically on the first run of the corresponding training script. The
+  smaller cache files are included in this repo.
+- **Training status:** full candidate-selection results/checkpoints are committed
+  for the MobileNetV4, ResNet-18, EfficientNet-B0 models and two fine-tunes, plus
+  ensemble results. Still pending on GPU: full `yolo26n_bigru`,
+  `mobilevit_tinybert`, fine-tune `mobilenetv4_bigru` and
+  `mobilenetv4_mobilebert`, and the `InstanceVG/` pipeline runs — see section 6.6
+  of [`AI_HANDOFF.md`](AI_HANDOFF.md).
 - `Dataset/refcoco_records.json` is identical to `refcoco_records.json` in the
   repo root.
 - The original `RefCOCO_*.py` scripts hard-code a local Windows dataset path.

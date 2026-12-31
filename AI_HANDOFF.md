@@ -10,7 +10,7 @@ It links the three places where the project lives:
 | Resource | URL / ID | What is there |
 | --- | --- | --- |
 | **GitHub** | <https://github.com/SamerlaDeekshith/InstanceVG-.git> | Code, configs, docs, annotations (gzipped), trained checkpoints/results that fit under 100 MB, and the `InstanceVG/` codebase |
-| **Hugging Face dataset** | <https://huggingface.co/datasets/deekshith09/InstanceVG-COCO> | The 82,783 COCO `train2014` JPG images (~13.7 GB, sharded), plus a copy of the annotations |
+| **Hugging Face dataset** | <https://huggingface.co/datasets/deekshith09/InstanceVG-COCO> | The 82,783 COCO `train2014` JPG images (~13.7 GB, sharded), annotations, and the oversized `Dataset/` files (`instances.json` + 8 full feature caches, ~5.1 GB) |
 | **Google Drive folder** | <https://drive.google.com/drive/folders/1xXR3vxuU6xmUpgmqYInC2yvBymfBbJEi?usp=sharing> (ID `1xXR3vxuU6xmUpgmqYInC2yvBymfBbJEi`) | Original full `Dataset/` + `Scripts/` (~5.4 GB), including 9 files too large for GitHub |
 
 How they connect (there is no server/webhook; the link is implemented by scripts
@@ -18,7 +18,8 @@ and config in this repo):
 
 - `scripts/download_images.py` — downloads the COCO images + annotations from Hugging Face into a local dataset folder.
 - `scripts/upload_images_to_hf.py` — uploads a local image/annotation folder back to Hugging Face (owner only, needs a token).
-- `scripts/download_from_drive.py` — downloads the 9 oversized files that were deliberately left out of GitHub directly from the public Drive folder.
+- `scripts/download_oversized.py` — downloads the 9 oversized `Dataset/` files (git-ignored because >100 MB) from Hugging Face (`Dataset/...` paths), with `--source drive` as fallback.
+- `scripts/download_from_drive.py` — downloads the same 9 oversized files directly from the public Drive folder (used by `download_oversized.py --source drive`).
 - `scripts/bootstrap_dataset.py` — one-shot helper that prepares both local pipelines from the files already in the repo, and optionally calls the HF/Drive download helpers.
 - `.env.example` — documents the shared links/repo IDs and all path environment variables (copy to `.env`; never commit `.env`).
 
@@ -176,9 +177,10 @@ set `EIVG_IMAGE_DIR`/`INSTANCEVG_IMAGE_DIR` in `.env`.
 - Override HF repo with `--hf-repo ID`; for private repos pass `--token` or set `HF_TOKEN`.
 - `scripts/download_images.py` defaults to writing `../InstanceVG Dataset` relative to the repo root.
 
-### 5.3 The 9 oversized files omitted from GitHub (from Drive)
+### 5.3 The 9 oversized files omitted from GitHub (Hugging Face or Drive)
 
-GitHub rejects files over 100 MB. These files exist in the Drive folder but not in git:
+GitHub rejects files over 100 MB, so these files are git-ignored and stored on
+Hugging Face under `Dataset/` (mirrored in the public Drive folder):
 
 - `Dataset/instances.json` (120 MB) — identical to `refcoco/instances.json.gz`; `bootstrap_dataset.py` already produces it without any download.
 - 8 large `Dataset/feature_cache/*.pt` files (114 MB – 1.9 GB):
@@ -192,17 +194,26 @@ GitHub rejects files over 100 MB. These files exist in the Drive folder but not 
   - `text_feats_bf16_distilbert_base_uncased_16.pt`
   - `text_feats_bf16_google_mobilebert_uncased_16.pt`
 
-To restore them directly from Drive (~5.1 GB, public, no token needed):
+To restore them from Hugging Face (~5.1 GB, public, no token needed):
 
 ```bash
-python scripts/download_from_drive.py --list   # see status/sizes
-python scripts/download_from_drive.py          # downloads missing files into Dataset/
+python scripts/download_oversized.py --list   # see status/sizes
+python scripts/download_oversized.py          # downloads missing files into Dataset/
+```
+
+Drive fallback (same 9 files, public, no token needed):
+
+```bash
+python scripts/download_oversized.py --source drive
+# or directly:
+python scripts/download_from_drive.py --list
+python scripts/download_from_drive.py
 ```
 
 Alternatives:
 
 - **Training/extraction scripts regenerate missing feature caches automatically** on first run (slower, needs the images). This is the normal path if you don't need `RefCOCO_Ensemble.py`.
-- **`RefCOCO_Ensemble.py` cannot regenerate caches** (it has no images by design): it needs the four full candidate caches and full text caches above plus the checkpoints, so run `download_from_drive.py` before the ensemble unless those files already exist locally. `--quick` cache files are not used by the full ensemble.
+- **`RefCOCO_Ensemble.py` cannot regenerate caches** (it has no images by design): it needs the four full candidate caches and full text caches above plus the checkpoints, so run `download_oversized.py` before the ensemble unless those files already exist locally. `--quick` cache files are not used by the full ensemble.
 
 ### 5.4 Sync images back to Hugging Face (owner/upload only)
 
@@ -302,6 +313,42 @@ then edit `.env`/export `EIVG_DATASET_DIR` and `EIVG_IMAGE_DIR` (and
 `EIVG_FT_CACHE=/content/ft_cache` for fine-tuning) and use the same
 `python scripts/run_refcoco.py ...` commands. Set `HF_TOKEN` via
 `google.colab.userdata` or `hf auth login`; never paste tokens into committed files.
+
+### 6.6 Training completion status (audited 2026-12-31)
+
+The committed `Dataset/` artifacts were copied from the original Drive runs; no
+training was executed on the local Windows machine (it is CPU-only, `torch
+2.14.1+cpu`, no CUDA). Full runs use all deduplicated train rows minus the 8%
+dev image holdout (111,052 training samples). Remaining runs need a GPU (e.g.
+Colab T4) and run through `scripts/run_refcoco.py` from the repo root.
+
+**Complete (full results/history/val predictions + checkpoint committed):**
+
+| Run | Result tag | val / testA / testB acc (%) |
+| --- | --- | --- |
+| `mobilenetv4_mobilebert` | `mobilenetv4__uncased__cat1` | 77.80 / 77.57 / 78.25 |
+| `mobilenetv4_mobilebert --no-category` | `mobilenetv4__uncased__cat0` | 76.34 / 75.53 / 77.90 |
+| `mobilenetv4_bigru` | `mobilenetv4__BiGRU__cat1` | 78.33 / 78.03 / 79.37 |
+| `resnet18_bigru` | `resnet18__BiGRU__cat1` | 79.78 / 78.89 / 81.96 |
+| `efficientnet_distilbert` | `efficientnet__uncased__cat1` | 79.16 / 78.06 / 80.73 |
+| `efficientnet_bigru` | `efficientnet__BiGRU__cat1` | 80.28 / 77.96 / 81.79 |
+| Fine-tune `resnet18_bigru` | `FT_results_resnet18_bigru.csv` | 81.22 / 81.21 / 83.22 |
+| Fine-tune `efficientnet_distilbert` | `FT_results_efficientnet_distilbert.csv` | 82.36 / 81.60 / 82.51 |
+| Ensemble of the 4 above | `Ensemble_results.csv` | top-3 82.68 val; all-4 82.76 val |
+
+**Incomplete / missing (NOT done — finish these):**
+
+| Run | What exists | Missing | Command to finish |
+| --- | --- | --- | --- |
+| `yolo26n_bigru` (full) | `_quick` results/history/val predictions (500 samples) and `CandidateSelection_best_yolo26n__BiGRU__cat1.pth` from a partial run (epoch 2) | full `results`, `history`, `val_predictions` CSVs (and full checkpoint) | `python scripts/run_refcoco.py RefCOCO_Run_YOLO26n.py` |
+| `mobilevit_tinybert` | nothing | checkpoint, results, history, val predictions | `python scripts/run_refcoco.py RefCOCO_Run_Hybrid_Models.py --model mobilevit_tinybert` |
+| Fine-tune `mobilenetv4_bigru` | `FT_best_mobilenetv4_bigru.pth` only (epoch 1, dev 82.53; run appears interrupted) | `FT_results_*.csv`, `FT_history_*.csv`, `FT_probs_*.npz` | `python scripts/run_refcoco.py RefCOCO_FineTune_Backbone.py --model mobilenetv4_bigru` |
+| Fine-tune `mobilenetv4_mobilebert` | nothing | all `FT_*` artifacts | `python scripts/run_refcoco.py RefCOCO_FineTune_Backbone.py --model mobilenetv4_mobilebert` |
+
+Also note: the full **`InstanceVG/`** pipeline (Pipeline B, section 7) has no
+committed full runs yet — only local preprocessing/smoke outputs
+(`results/candidate*`) exist on the original Windows machine; run sections 7.3
+and 7.4 on a GPU to produce them.
 
 ---
 
@@ -460,7 +507,10 @@ repo because of size; the public, self-contained workflows are the
 
 ## 10. Known limits / open items
 
-- The 9 oversized files (>100 MB) are **not uploaded to Hugging Face** yet (no HF write token was available); they are downloadable from the public Drive folder via `scripts/download_from_drive.py`, and caches/instances can be regenerated locally.
+- The 9 oversized files (>100 MB) are hosted on Hugging Face under `Dataset/` and can be downloaded with `python scripts/download_oversized.py` (or from the public Drive folder with `--source drive`); caches/instances can also be regenerated locally.
+- Training is only partially complete: the full `yolo26n_bigru`, `mobilevit_tinybert`,
+  fine-tune `mobilenetv4_bigru`, fine-tune `mobilenetv4_mobilebert`, and the
+  `InstanceVG/` pipeline runs still need to be trained on a GPU (see section 6.6).
 - `Dataset/` contains results from the original runs; exact numeric reproduction depends on GPU, library versions and nondeterministic kernels. Use `InstanceVG/requirements-hybrid.txt` for the pinned local hybrid environment.
 - `InstanceVG/models/` checkpoints, `InstanceVG/data/`, `InstanceVG/results/` and the old `Instance VG` experiments were not committed per scope (code/configs/docs only).
 - The `RefCOCO_*.py` scripts were intentionally left unmodified; `scripts/run_refcoco.py` is the supported way to run them with repo-relative `.env`/paths.
