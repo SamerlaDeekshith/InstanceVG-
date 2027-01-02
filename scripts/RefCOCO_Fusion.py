@@ -63,6 +63,10 @@ def main():
     ap.add_argument("--members", nargs="+", default=DEFAULT)
     ap.add_argument("--out", default="Fusion_results.csv")
     a = ap.parse_args()
+    missing = [m for m in a.members if not (DATASET / m).is_file()]
+    if missing:
+        raise SystemExit(f"Missing in {DATASET}: {', '.join(missing)}\nFT_probs_* come from RefCOCO_FineTune_Backbone.py, "
+                         "Improved_probs_* from RefCOCO_Improved.py and VLM_probs_* from RefCOCO_VLM_Snap.py.")
     target, images = load_targets()
     logs = {}
     for m in a.members:
