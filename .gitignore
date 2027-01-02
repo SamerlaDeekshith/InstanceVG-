@@ -1,5 +1,6 @@
 # COCO images are hosted on Hugging Face, not in this repository
 train2014-001/
+Dataset/train2014/
 
 # Uncompressed 120 MB copy (use refcoco/instances.json.gz instead)
 refcoco/instances.json

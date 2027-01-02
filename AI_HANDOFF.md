@@ -369,6 +369,57 @@ committed full runs yet — only local preprocessing/smoke outputs
 (`results/candidate*`) exist on the original Windows machine; run sections 7.3
 and 7.4 on a GPU to produce them.
 
+### 6.7 Accuracy without YOLO (measured 2027-01-02)
+
+All rows use ground-truth candidate boxes. Mixing weights are chosen on val only.
+Test A+B is the pooled accuracy over 10,752 expressions.
+
+| Model | val | testA | testB | Test A+B | Total parameters |
+| --- | --- | --- | --- | --- | --- |
+| Language + box geometry + category, **no image** | 78.77 | 76.15 | 81.73 | 78.79 | 3.8 M |
+| ResNet-18 + BiGRU, fine-tuned | 81.22 | 81.21 | 83.22 | 82.16 | 15.3 M |
+| ResNet-18 + BiGRU, fine-tuned, fused with the no-image model | 82.92 | 82.22 | 84.65 | 83.37 | 19.1 M |
+| ResNet-18 + EfficientNet-B0/DistilBERT, both fine-tuned, fused | 84.30 | 83.86 | 85.20 | 84.50 | 88.1 M |
+| All three fused | 85.20 | 84.18 | 85.53 | 84.82 | 92.0 M |
+| All three, scores combined by random forest | 84.95* | 84.43 | 85.55 | 84.96 | 92.0 M + trees |
+| All three, scores combined by XGBoost | 85.07* | 84.32 | 85.95 | **85.09** | 92.0 M + trees |
+
+\* cross-validated inside val, because the trees are fitted on val.
+
+- The model that never sees the image is within about 3.4 points of the fine-tuned
+  ResNet-18. Box positions and category labels carry most of this protocol, so swapping
+  the image backbone alone can only add a few points.
+- Epochs: in the saved logs, 7 of the 8 full runs reach within 0.3 points of their best
+  dev accuracy by epoch 6 (EfficientNet-B0 + BiGRU needs 15). `RefCOCO_Improved.py`
+  therefore trains for at most 10 epochs, with patience 3.
+- 95% intervals over images are in `Dataset/Fusion_results.csv` and `Dataset/Tree_results_stack.csv`.
+  They overlap for the last three rows, so XGBoost is at best a small gain over fixed weights.
+
+```bash
+python scripts/run_refcoco.py RefCOCO_Improved.py --vision none       # CPU is enough, about 30 min
+python scripts/run_refcoco.py RefCOCO_Fusion.py                       # seconds
+python scripts/run_refcoco.py RefCOCO_Tree_Models.py stack            # XGBoost / random forest on the scores
+python scripts/run_refcoco.py RefCOCO_Tree_Models.py train --vision yolo26n   # YOLO26n + XGBoost / random forest
+# next, on a GPU: a phone-sized image network pretrained on image-text pairs (not run yet)
+python scripts/run_refcoco.py RefCOCO_Improved.py --vision mobileclip2_s0
+```
+
+High-accuracy reference (not run yet, needs a GPU such as Colab T4). Qwen2.5-VL marks a
+box, the closest candidate is chosen, and the result is fused with the small models:
+
+```bash
+pip install -U transformers accelerate
+python scripts/download_eval_images.py --output /content/train2014
+export EIVG_IMAGE_DIR=/content/train2014
+python scripts/run_refcoco.py RefCOCO_VLM_Snap.py --limit 40          # smoke test
+python scripts/run_refcoco.py RefCOCO_VLM_Snap.py                     # resumes if interrupted
+python scripts/run_refcoco.py RefCOCO_Fusion.py --out Fusion_results_vlm.csv --members \
+    FT_probs_resnet18_bigru.npz FT_probs_efficientnet_distilbert.npz VLM_probs_Qwen2_5_VL_3B_Instruct.npz
+```
+
+It has billions of parameters and may have seen COCO images or RefCOCO sentences in
+pretraining. Report it as a reference, not as the mobile model.
+
 ---
 
 ## 7. Pipeline B — `InstanceVG/` project (hybrid + candidate experiments)
