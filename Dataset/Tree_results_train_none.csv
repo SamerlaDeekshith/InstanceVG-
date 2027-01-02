@@ -1,0 +1,2 @@
+Model,val acc (%),testA acc (%),testB acc (%),test A+B pooled (%),95% low,95% high,Minutes
+none + XGBoost,74.7,71.79,79.23,75.32,74.13,76.45,1.8

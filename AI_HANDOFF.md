@@ -404,7 +404,8 @@ python scripts/run_refcoco.py RefCOCO_Tree_Models.py train --vision yolo26n   # 
 python scripts/run_refcoco.py RefCOCO_Improved.py --vision mobileclip2_s0
 ```
 
-High-accuracy reference (not run yet, needs a GPU such as Colab T4). Qwen2.5-VL marks a
+High-accuracy reference (not run yet, needs a GPU such as Colab T4; `notebooks/InstanceVG_Qwen_Colab.ipynb`
+runs all of it in Colab). Qwen2.5-VL marks a
 box, the closest candidate is chosen, and the result is fused with the small models:
 
 ```bash
