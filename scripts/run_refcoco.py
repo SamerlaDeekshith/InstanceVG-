@@ -15,6 +15,8 @@ Examples:
     python scripts/run_refcoco.py RefCOCO_Run_Hybrid_Models.py --model resnet18_bigru
     python scripts/run_refcoco.py RefCOCO_Run_YOLO26n.py --quick
     python scripts/run_refcoco.py RefCOCO_Ensemble.py
+    python scripts/run_refcoco.py RefCOCO_Improved.py --vision none
+    python scripts/run_refcoco.py RefCOCO_Fusion.py
     python scripts/run_refcoco.py RefCOCO_FineTune_Backbone.py --model resnet18_bigru --quick
 
 Any arguments after the script name are passed through unchanged.
@@ -32,6 +34,9 @@ ROOT = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
 from _repo_env import find_image_dir, load_env, resolve_path  # noqa: E402
+
+# RefCOCO_Improved.py only opens the images to build a feature cache that is missing.
+NO_IMAGES_NEEDED = {"RefCOCO_Ensemble.py", "RefCOCO_Fusion.py", "RefCOCO_Improved.py"}
 
 
 def main() -> int:
@@ -69,9 +74,9 @@ def main() -> int:
 
     images = find_image_dir()
     if images is None:
-        if target.name == "RefCOCO_Ensemble.py":
-            # Ensemble uses cached features and instances.json metadata only.
-            print("[run_refcoco] COCO images not found; continuing because RefCOCO_Ensemble.py "
+        if target.name in NO_IMAGES_NEEDED:
+            # These use cached features, saved predictions and instances.json metadata only.
+            print(f"[run_refcoco] COCO images not found; continuing because {target.name} "
                   "does not need the JPG files.", file=sys.stderr)
         else:
             print(
