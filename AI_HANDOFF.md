@@ -380,7 +380,11 @@ Test A+B is the pooled accuracy over 10,752 expressions.
 | ResNet-18 + BiGRU, fine-tuned | 81.22 | 81.21 | 83.22 | 82.16 | 15.3 M |
 | ResNet-18 + BiGRU, fine-tuned, fused with the no-image model | 82.92 | 82.22 | 84.65 | 83.37 | 19.1 M |
 | ResNet-18 + EfficientNet-B0/DistilBERT, both fine-tuned, fused | 84.30 | 83.86 | 85.20 | 84.50 | 88.1 M |
-| All three fused | 85.20 | 84.18 | 85.53 | **84.82** | 92.0 M |
+| All three fused | 85.20 | 84.18 | 85.53 | 84.82 | 92.0 M |
+| All three, scores combined by random forest | 84.95* | 84.43 | 85.55 | 84.96 | 92.0 M + trees |
+| All three, scores combined by XGBoost | 85.07* | 84.32 | 85.95 | **85.09** | 92.0 M + trees |
+
+\* cross-validated inside val, because the trees are fitted on val.
 
 - The model that never sees the image is within about 3.4 points of the fine-tuned
   ResNet-18. Box positions and category labels carry most of this protocol, so swapping
@@ -388,11 +392,14 @@ Test A+B is the pooled accuracy over 10,752 expressions.
 - Epochs: in the saved logs, 7 of the 8 full runs reach within 0.3 points of their best
   dev accuracy by epoch 6 (EfficientNet-B0 + BiGRU needs 15). `RefCOCO_Improved.py`
   therefore trains for at most 10 epochs, with patience 3.
-- 95% intervals over images are in `Dataset/Fusion_results.csv`.
+- 95% intervals over images are in `Dataset/Fusion_results.csv` and `Dataset/Tree_results_stack.csv`.
+  They overlap for the last three rows, so XGBoost is at best a small gain over fixed weights.
 
 ```bash
 python scripts/run_refcoco.py RefCOCO_Improved.py --vision none       # CPU is enough, about 30 min
 python scripts/run_refcoco.py RefCOCO_Fusion.py                       # seconds
+python scripts/run_refcoco.py RefCOCO_Tree_Models.py stack            # XGBoost / random forest on the scores
+python scripts/run_refcoco.py RefCOCO_Tree_Models.py train --vision yolo26n   # YOLO26n + XGBoost / random forest
 # next, on a GPU: a phone-sized image network pretrained on image-text pairs (not run yet)
 python scripts/run_refcoco.py RefCOCO_Improved.py --vision mobileclip2_s0
 ```

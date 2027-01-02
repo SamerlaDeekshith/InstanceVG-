@@ -20,7 +20,7 @@ them back into the local layout below.
   [`deekshith09/InstanceVG-COCO`](https://huggingface.co/datasets/deekshith09/InstanceVG-COCO);
   the original Drive folder (source of the training scripts/results/checkpoints)
   is [here](https://drive.google.com/drive/folders/1xXR3vxuU6xmUpgmqYInC2yvBymfBbJEi?usp=sharing).
-- **Accuracy without YOLO:** fused models reach 84.82% on Test A+B; results, commands and
+- **Accuracy without YOLO:** fused models reach 85.09% on Test A+B; results, commands and
   the shorter training recipe are in section 6.7 of [`AI_HANDOFF.md`](AI_HANDOFF.md).
 - **Second codebase:** the `InstanceVG/` folder contains the `Instance VG`
   spatial-BiGRU / candidate-selection experiment runner (code, configs, docs);

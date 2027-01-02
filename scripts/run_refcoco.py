@@ -36,7 +36,7 @@ sys.path.insert(0, str(SCRIPTS))
 from _repo_env import find_image_dir, load_env, resolve_path  # noqa: E402
 
 # RefCOCO_Improved.py only opens the images to build a feature cache that is missing.
-NO_IMAGES_NEEDED = {"RefCOCO_Ensemble.py", "RefCOCO_Fusion.py", "RefCOCO_Improved.py"}
+NO_IMAGES_NEEDED = {"RefCOCO_Ensemble.py", "RefCOCO_Fusion.py", "RefCOCO_Improved.py", "RefCOCO_Tree_Models.py"}
 
 
 def main() -> int:

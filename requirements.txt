@@ -18,3 +18,5 @@ psutil>=5.9
 huggingface_hub>=0.34
 gdown>=5.2
 python-dotenv>=1.0
+xgboost>=2.0
+scikit-learn>=1.4
